@@ -1,4 +1,4 @@
-from tools import get_categories, save_categories, print_color
+from tools import get_categories, save_categories, print_color, get_products
 
 def generate_category_id():
     category = get_categories()
@@ -93,15 +93,113 @@ def show_sub_categories(categories, parent_id, level):
 
 #---------------------------------------------------------------------#
 
-def edit_categories():
+def edit_category():
     categories = get_categories()
+
+    if not categories:
+        print_color("There are no categories.", "r")
+        return
+
+    for cat, info in categories.items():
+        print_color(f"{cat} ---> {info['name']}", "b")
+
+    category_id = input("\nChoose the category.")
+
+    if category_id not in categories:
+        print_color("Invalid option", "r")
+        return
+
+    
+    new_name = input("\nEnter the new-name: ").strip()
+
+    if not new_name:
+        print_color("new-name cannot be empty.", "r")
+        return
+    
+    categories[category_id]['name'] = new_name
+    save_categories(categories)
+    print_color("Category name changed successfully.", "g")
+
+#---------------------------------------------------------------------#
+
+def delete_category():
+    categories = get_categories()
+    products = get_products()
+
+    if not categories:
+        print_color("There are no category.", "r")
+        return
 
     for cat, info in categories.items():
         print_color(f"{cat} ---> {info['name']}")
-    ID = input("insert id for edit")
-    if ID in categories:
-        new_name = input("Enter new-name: ").lower().strip()
-        info['name'] = new_name
-        save_categories(categories)
 
-edit_categories()
+    category_id = input("\nEnter the number-category: ")
+    if category_id not in categories:
+        print_color("Invalid input!", "r")
+        return
+
+    for product_id, info in products.items():
+        if info['category_id'] == category_id:
+            print_color("This category contains products. Move the products to another category", "r")
+            return
+        
+    for cat, info in categories.items():
+        if info['parent_id'] == category_id:
+            print_color("This category has subcategories, you cannot delete it!", "r")
+            return
+        
+    del categories[category_id]
+    save_categories(categories)
+    print_color("Category deleted successfully", "g")
+
+#---------------------------------------------------------------------#
+
+def move_category():
+    categories = get_categories()
+
+    if not categories:
+        print_color("There are no categories.", "r")
+        return
+
+    show_categories()
+
+    category_id = input("\nChoose category to move: ").strip()
+
+    if category_id not in categories:
+        print_color("Invalid category ID.", "r")
+        return
+
+    print_color("\nChoose the new parent category:", "b")
+    for cat, info in categories.items():
+        print_color(f"{cat} ---> {info['name']}", "b")
+
+    new_category_id = input(
+        "\nEnter new parent ID (0 for main category): "
+    ).strip()
+
+    if new_category_id == "0":
+        categories[category_id]['parent_id'] = None
+
+    else:
+        if new_category_id not in categories:
+            print_color("Invalid parent category ID.", "r")
+            return
+
+        current_id = new_category_id
+
+        while current_id is not None:
+
+            if current_id == category_id:
+                print_color("You cannot move a category inside its own subcategory!", "r")
+                return
+
+            current_id = categories[current_id]['parent_id']
+
+        categories[category_id]['parent_id'] = new_category_id
+
+    save_categories(categories)
+    print_color("Category moved successfully.", "g")
+
+
+
+
