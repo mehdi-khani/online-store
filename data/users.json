@@ -1,0 +1,31 @@
+{
+    "admin": {
+        "username": "admin",
+        "password": "admin123",
+        "status": "active",
+        "role": "admin",
+        "balance": 0
+    },
+    "mehdikhani": {
+        "username": "mehdikhani",
+        "password": "MehdiKhani021",
+        "status": "active",
+        "role": "customer",
+        "balance": 0,
+        "card_number": "6219000000000000",
+        "cvv2": "123",
+        "failed_attempts": 0,
+        "locked_until": 0
+    },
+    "john": {
+        "username": "john",
+        "password": "john1",
+        "status": "active",
+        "role": "customer",
+        "balance": 0,
+        "card_number": "6219111122223333",
+        "cvv2": "3289",
+        "failed_attempts": 0,
+        "locked_until": 0
+    }
+}
