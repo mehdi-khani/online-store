@@ -60,9 +60,9 @@ def ban_unban_users():
             return
 
         for user, info in users.items():
-            print_color(f"name: {user} --- status: {info['status']}")
+            print_color(f"name: {user} --- role: {info['role']}status: {info['status']}")
 
-        username = input("\nEnter the username ( q t exit ): ").lower()
+        username = input("\nEnter the username ( q t exit ): ").lower().strip()
 
         if username == 'q':
             break
@@ -77,16 +77,38 @@ def ban_unban_users():
         option = input("\nChoose an option: ")
 
         if option == "1":
+
+            if users[username]['role'] == 'admin':
+                print_color("You cannot ban an admin account.", "r")
+                continue
+
+            if users[username]['status'] == 'ban':
+                print_color("This user is already banned.", "y")
+                continue
+
             if users[username]['status'] == 'active':
                 users[username]['status'] = 'ban'
-                print_color("The operation was successful.", "g")
                 save_users(users)
+                print_color("The operation was successful.", "g")
+
+            else:
+                print_color("This user cannot be banned.", "r")
+
 
         elif option == "2":
+
+            if users[username]['status'] == 'active':
+                print_color("This user is already active.", "y")
+                continue
+
             if users[username]['status'] == 'ban':
                 users[username]['status'] = 'active'
-                print_color("The operation was successful.", "g")
                 save_users(users)
+                print_color("The operation was successful.", "g")
+
+            else:
+                print_color("This user cannot be unbanned.", "r")
+
 
         else:
-            print_color("Invalid option", "r")
+            print_color("Invalid option.", "r")

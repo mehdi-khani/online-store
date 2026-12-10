@@ -192,14 +192,15 @@ def login():
             users[username]['failed_attempts'] = 0
             users[username]['locked_until'] = 0
             print_color(f"Login...\nWelcome!", "g")
+            save_users(users)
+
             if users[username]['role'] == "admin":
                 return 'admin'
             elif users[username]['role'] == 'customer':
-                return 'users'
+                return 'customer'
             else:
                 return None
 
-            save_users(users)
         else:
             users[username]['failed_attempts'] +=1
             print_color(f"Incorrect password! try again! your remaining chance: {3 - users[username]['failed_attempts']}", "y")

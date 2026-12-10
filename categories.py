@@ -103,7 +103,7 @@ def edit_category():
     for cat, info in categories.items():
         print_color(f"{cat} ---> {info['name']}", "b")
 
-    category_id = input("\nChoose the category.")
+    category_id = input("\nChoose the category.").strip()
 
     if category_id not in categories:
         print_color("Invalid option", "r")
@@ -133,7 +133,7 @@ def delete_category():
     for cat, info in categories.items():
         print_color(f"{cat} ---> {info['name']}")
 
-    category_id = input("\nEnter the number-category: ")
+    category_id = input("\nEnter the number-category: ").strip()
     if category_id not in categories:
         print_color("Invalid input!", "r")
         return
@@ -171,7 +171,8 @@ def move_category():
 
     print_color("\nChoose the new parent category:", "b")
     for cat, info in categories.items():
-        print_color(f"{cat} ---> {info['name']}", "b")
+        if cat != category_id:
+            print_color(f"{cat} ---> {info['name']}", "b")
 
     new_category_id = input(
         "\nEnter new parent ID (0 for main category): "
